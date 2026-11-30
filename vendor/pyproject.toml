@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "socialmediascraper-mcp"
+version = "0.1.1"
+description = "MCP adapter for SocialMediaScraper API discovery and explicit single-request execution"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["mcp>=2.3,<3", "jsonschema>=4.20,<5"]
+
+[project.scripts]
+socialmediascraper-mcp = "socialmediascraper_mcp.server:main"
+
+[project.urls]
+Homepage = "https://socialmediascraper.org/"
+Documentation = "https://socialmediascraper.org/docs/"
+Repository = "https://github.com/aistudio12/socialmediascraper-mcp"
+
+[tool.setuptools.package-data]
+socialmediascraper_mcp = ["openapi.json"]
