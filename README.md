@@ -1,16 +1,16 @@
 # SocialMediaScraper MCP Request Preview
 
-**Development candidate: not published to GitHub Marketplace, no remote Action repository or release yet.**
+**Public source Action; not listed on GitHub Marketplace and no tagged release yet.**
 
 Validate a prospective social-data request in CI before enabling any data acquisition. This composite Action talks to the real local Python MCP server using the official Python MCP SDK. It calls only `list_operations`, `describe_operation`, and `preview_request`. It does not call `execute_request`, collect social-media records, accept an API key, or send a data request.
 
 [SocialMediaScraper](https://socialmediascraper.org/) · [Current API documentation](https://socialmediascraper.org/docs/) · [Operation catalog](https://socialmediascraper.org/apis/) · [Pricing](https://socialmediascraper.org/pricing/)
 
-## Run this candidate
+## Install the public source Action
 
-The files must be present in the workflow repository. The included workflow uses `uses: ./`, the real local-composite-action installation method. This is not a claim that an `aistudio12/...@v1` Marketplace reference already exists.
+Use the immutable public commit below. Marketplace listing is not required to reference a public Action repository. The repository CI also uses `uses: ./` to test its own checked-out source.
 
-Requirements: Linux or macOS, Bash, and Python 3.11+. The candidate workflow selects Python 3.13. Local validation used macOS/Python 3.13; GitHub-hosted Linux execution is still pending review and publication of the candidate.
+Requirements: Linux or macOS, Bash, and Python 3.11+. GitHub-hosted Ubuntu/Python 3.13 successfully ran the composite Action and seven actual SDK/stdio boundary tests on November 30, 2026 ([run and logs](https://github.com/aistudio12/socialmediascraper-request-preview-action/actions/runs/46398894259)). Local validation used macOS/Python 3.13. No paid data requests were made.
 
 ```yaml
 permissions:
@@ -26,18 +26,18 @@ jobs:
         with:
           python-version: '3.13'
       - id: preview
-        uses: ./
+        uses: aistudio12/socialmediascraper-request-preview-action@63db034452ea562e09b6a60da3c206fc66de7c86
         with:
           operation-id: youtube_profile
           parameters-json: '{"channel_id":"UC_SYNTHETIC_EXAMPLE"}'
           idempotency-key: ci-preview-001
 ```
 
-`UC_SYNTHETIC_EXAMPLE` is a synthetic identifier, not evidence of a real channel or successful data collection. Copy this repository's candidate files into a repository you control to use `./`; a downloadable release or permanent remote installation reference will be documented only after it exists.
+`UC_SYNTHETIC_EXAMPLE` is a synthetic identifier, not evidence of a real channel or successful data collection. The full commit reference pins the complete source that passed the linked GitHub CI run; it is not a Marketplace version tag.
 
 ## Local source installation and preview
 
-From this candidate folder, the actual local installation path is:
+From a checkout of this repository, the actual local installation path is:
 
 ```sh
 python3 -m venv .venv
@@ -78,12 +78,12 @@ Setup creates a temporary virtual environment, downloads fixed dependencies from
 
 The client launches only this Action's fixed stdio guard, with no user-controlled command. Inputs are passed through environment variables and parsed as JSON, never inserted into shell source. The child clears inherited credentials and forces `SOCIALMEDIASCRAPER_ENABLE_PAID_REQUESTS=false` and `SOCIALMEDIASCRAPER_PROCESS_BUDGET_USD=0`. A Python audit hook rejects outbound socket operations. This is defense in depth for this pinned Python process, not a general OS sandbox.
 
-The adapter exposes four tools, but the Action's hardcoded client calls only the three offline tools. The local estimate/reservation design is not an account-wide server-enforced billing cap. Live data execution belongs in a separate explicitly authorized integration with a customer-owned key and prepaid balance. This candidate does not provide such an execution input.
+The adapter exposes four tools, but the Action's hardcoded client calls only the three offline tools. The local estimate/reservation design is not an account-wide server-enforced billing cap. Live data execution belongs in a separate explicitly authorized integration with a customer-owned key and prepaid balance. This Action does not provide such an execution input.
 
 ## Validation and support
 
-Local checks use actual SDK/stdio calls, not a fake MCP client: schema-correct `channel_id`, unsupported `channelId`, missing/empty identifiers, credential/duplicate-JSON rejection, shell-like text that must remain inert, and the network guard. The test workflow is provided under `.github/workflows/ci.yml`; it has not run on GitHub yet.
+Local checks use actual SDK/stdio calls, not a fake MCP client: schema-correct `channel_id`, unsupported `channelId`, missing/empty identifiers, credential/duplicate-JSON rejection, shell-like text that must remain inert, and the network guard. The test workflow is provided under `.github/workflows/ci.yml`; the linked GitHub run passed on public Ubuntu (seven tests, plus the composite positive preview and report assertions).
 
 To reproduce locally, create an isolated Python environment, install `requirements.lock`, then install `./vendor` with `--no-deps --no-build-isolation`, and run `python -I -m unittest discover -s tests -v`. No provider API key is needed. See `PRIVACY.md` and `SECURITY.md` for data handling and reporting. This is developer tooling, not a hosted service, crawler result, desktop-client test, or npm/PyPI publication claim.
 
-This implementation and documentation were prepared for SocialMediaScraper with AI assistance. The Action and bundled adapter are MIT-licensed. Report candidate issues through the reviewer before release, or use the support channels on the [official website](https://socialmediascraper.org/).
+This implementation and documentation were prepared for SocialMediaScraper with AI assistance. The Action and bundled adapter are MIT-licensed. Report issues through [this repository](https://github.com/aistudio12/socialmediascraper-request-preview-action/issues), or use the support channels on the [official website](https://socialmediascraper.org/).
