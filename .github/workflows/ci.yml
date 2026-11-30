@@ -1,0 +1,36 @@
+name: Offline MCP preview checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13'
+      - name: Synthetic positive preview via this local action
+        id: preview
+        uses: ./
+        with:
+          operation-id: youtube_profile
+          parameters-json: '{"channel_id":"UC_SYNTHETIC_EXAMPLE"}'
+          idempotency-key: ci-pinned-preview-001
+      - name: Verify the emitted report
+        env:
+          REPORT_PATH: ${{ steps.preview.outputs.report-path }}
+        run: |
+          python3 -I -c 'import json,os; r=json.load(open(os.environ["REPORT_PATH"])); assert r["called_tools"]==["list_operations","describe_operation","preview_request"]; assert r["data_requests_sent"]==0 and r["execution_enabled"] is False; assert "channel_id=UC_SYNTHETIC_EXAMPLE" in r["plan"]["url"]'
+      - name: Install fixed test runtime
+        run: |
+          python3 -I -m pip --isolated install --disable-pip-version-check --no-input --no-cache-dir --only-binary=:all: --index-url https://pypi.org/simple -r requirements.lock
+          python3 -I -m pip --isolated install --disable-pip-version-check --no-input --no-deps --no-build-isolation ./vendor
+      - name: Real stdio negative and input-boundary checks
+        run: python3 -I -m unittest discover -s tests -v
