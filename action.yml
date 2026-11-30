@@ -1,0 +1,41 @@
+name: SocialMediaScraper MCP Request Preview
+author: SocialMediaScraper
+description: Validate a request through three offline MCP tools using a pinned 197-operation contract. Sends no data request.
+branding:
+  icon: search
+  color: blue
+inputs:
+  operation-id:
+    description: Operation identifier in the fixed catalog.
+    required: false
+    default: youtube_profile
+  parameters-json:
+    description: Nonsecret request parameters as a JSON object. Never supply API keys or tokens.
+    required: false
+    default: '{"channel_id":"UC_SYNTHETIC_EXAMPLE"}'
+  idempotency-key:
+    description: Synthetic preview identifier, 8-128 ASCII letters, digits, underscore, dot, colon or hyphen.
+    required: false
+    default: github-offline-preview-001
+outputs:
+  report-path:
+    description: Runner-local JSON report path. Not uploaded automatically; may contain input values in a planned URL/body.
+    value: ${{ steps.preview.outputs.report-path }}
+  estimated-usd:
+    description: Fixed catalog estimate, not a live quote.
+    value: ${{ steps.preview.outputs.estimated-usd }}
+  catalog-sha256:
+    description: Immutable catalog SHA256.
+    value: ${{ steps.preview.outputs.catalog-sha256 }}
+runs:
+  using: composite
+  steps:
+    - name: Preview through the real local MCP server
+      id: preview
+      shell: bash
+      env:
+        SMP_OPERATION_ID: ${{ inputs.operation-id }}
+        SMP_PARAMETERS_JSON: ${{ inputs.parameters-json }}
+        SMP_IDEMPOTENCY_KEY: ${{ inputs.idempotency-key }}
+        GITHUB_ACTION_PATH: ${{ github.action_path }}
+      run: python3 -I "$GITHUB_ACTION_PATH/scripts/run_action.py"

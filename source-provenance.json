@@ -1,0 +1,36 @@
+{
+  "commit": "724ae6103d7f12b5212e3e60ad5399f2b64fd36e",
+  "files": [
+    {
+      "file": "pyproject.toml",
+      "url": "https://raw.githubusercontent.com/aistudio12/socialmediascraper-mcp/724ae6103d7f12b5212e3e60ad5399f2b64fd36e/pyproject.toml",
+      "bytes": 710,
+      "sha256": "6555042898223a4465b8269bebb7252f23e3c4e4f79a76cb2f7fa1798aa1cee4"
+    },
+    {
+      "file": "src/socialmediascraper_mcp/server.py",
+      "url": "https://raw.githubusercontent.com/aistudio12/socialmediascraper-mcp/724ae6103d7f12b5212e3e60ad5399f2b64fd36e/src/socialmediascraper_mcp/server.py",
+      "bytes": 11809,
+      "sha256": "205dd64571293af41d58a6305084f26ed43ff308aec73d5bbd82384fdb72884e"
+    },
+    {
+      "file": "src/socialmediascraper_mcp/openapi.json",
+      "url": "https://raw.githubusercontent.com/aistudio12/socialmediascraper-mcp/724ae6103d7f12b5212e3e60ad5399f2b64fd36e/src/socialmediascraper_mcp/openapi.json",
+      "bytes": 462150,
+      "sha256": "e58d0cbcded712fe170c92605f6f15e8758f7ba9efbd29e4ce11a0aaeaae0810"
+    },
+    {
+      "file": "src/socialmediascraper_mcp/__init__.py",
+      "url": "https://raw.githubusercontent.com/aistudio12/socialmediascraper-mcp/724ae6103d7f12b5212e3e60ad5399f2b64fd36e/src/socialmediascraper_mcp/__init__.py",
+      "bytes": 77,
+      "sha256": "2000b573fb008e38ffa7c6b931ec5ded8c4bc1485d7bbb2a9ae501f4fff5972e"
+    },
+    {
+      "file": "LICENSE",
+      "url": "https://raw.githubusercontent.com/aistudio12/socialmediascraper-mcp/724ae6103d7f12b5212e3e60ad5399f2b64fd36e/LICENSE",
+      "bytes": 1075,
+      "sha256": "eb510f8ceef6a13e41c779f5b9e3938f4f1596544cbf8f847294e3350408e5ea"
+    }
+  ],
+  "scope": "Immutable remote source downloaded read-only; no remote mutation."
+}
